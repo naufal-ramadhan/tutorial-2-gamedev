@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://c8d0xfma02xy4"]
+
+[ext_resource type="Script" uid="uid://stukr45ojg7l" path="res://scenes/second_level.gd" id="1_f6rwo"]
+[ext_resource type="Texture2D" uid="uid://3ruxfsvp87ub" path="res://assets/playerShip1_green.png" id="1_hfe2k"]
+[ext_resource type="Texture2D" uid="uid://cq5yn6ecuv8qf" path="res://assets/meteorBrown_big1.png" id="2_5mjjg"]
+[ext_resource type="Texture2D" uid="uid://cbwgix0inp3tk" path="res://assets/snow.png" id="2_aw0oj"]
+[ext_resource type="Script" uid="uid://b52vedknwx7es" path="res://scenes/animatable_body_2d.gd" id="3_f6rwo"]
+[ext_resource type="Texture2D" uid="uid://dcwu8ypraifim" path="res://assets/icon.png" id="5_nhu02"]
+[ext_resource type="Texture2D" uid="uid://c0do1j2bc1edf" path="res://assets/stone.png" id="6_ghpiu"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f6rwo"]
+friction = 1.2
+rough = true
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f6rwo"]
+size = Vector2(97, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nhu02"]
+size = Vector2(142, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghpiu"]
+size = Vector2(1150, 164)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5k5cp"]
+size = Vector2(204, 644)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fpriq"]
+size = Vector2(107, 668)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b4pep"]
+size = Vector2(1194, 97)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5mjjg"]
+size = Vector2(106.5, 99.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3rs1"]
+size = Vector2(777.25, 66.5)
+
+[node name="SecondLevel" type="Node2D" unique_id=2013471922]
+script = ExtResource("1_f6rwo")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1007393244]
+position = Vector2(554.5, 362.49994)
+scale = Vector2(18.445545, 14.0595255)
+texture = ExtResource("2_5mjjg")
+
+[node name="GreenShip" type="RigidBody2D" parent="." unique_id=1590824045]
+position = Vector2(200, 400)
+mass = 0.04
+physics_material_override = SubResource("PhysicsMaterial_f6rwo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GreenShip" unique_id=713126737]
+position = Vector2(-1.5, 1)
+shape = SubResource("RectangleShape2D_f6rwo")
+
+[node name="Sprite2D" type="Sprite2D" parent="GreenShip" unique_id=1714931314]
+texture = ExtResource("1_hfe2k")
+
+[node name="StonePlatform" type="AnimatableBody2D" parent="." unique_id=1111876795]
+physics_material_override = SubResource("PhysicsMaterial_f6rwo")
+script = ExtResource("3_f6rwo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StonePlatform" unique_id=1148497708]
+position = Vector2(200, 576.5)
+shape = SubResource("RectangleShape2D_nhu02")
+
+[node name="Sprite2D2" type="Sprite2D" parent="StonePlatform" unique_id=2081732444]
+position = Vector2(236, 576)
+texture = ExtResource("2_aw0oj")
+
+[node name="Sprite2D" type="Sprite2D" parent="StonePlatform" unique_id=1621176378]
+position = Vector2(166, 576)
+texture = ExtResource("2_aw0oj")
+
+[node name="FallZone" type="Area2D" parent="." unique_id=431599420]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=100240647]
+position = Vector2(581, 733)
+shape = SubResource("RectangleShape2D_ghpiu")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="FallZone" unique_id=1676498813]
+position = Vector2(1264, 324)
+shape = SubResource("RectangleShape2D_5k5cp")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="FallZone" unique_id=946279631]
+position = Vector2(-61.5, 324)
+shape = SubResource("RectangleShape2D_fpriq")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="FallZone" unique_id=764124905]
+position = Vector2(590, -54)
+shape = SubResource("RectangleShape2D_b4pep")
+
+[node name="DestinationZone" type="Area2D" parent="." unique_id=1981307202]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DestinationZone" unique_id=522246352]
+position = Vector2(307.75, 87.75)
+shape = SubResource("RectangleShape2D_5mjjg")
+
+[node name="Sprite2D" type="Sprite2D" parent="DestinationZone" unique_id=1308925186]
+position = Vector2(308.00006, 86.5)
+scale = Vector2(1.828125, 1.765625)
+texture = ExtResource("5_nhu02")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1507375164]
+
+[node name="WinLabel" type="Label" parent="UI" unique_id=753199697]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -248.0
+offset_top = -24.0
+offset_right = 9.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+text = "You Have Completed The Game!!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DestinationLabel" type="Label" parent="UI" unique_id=1949360233]
+offset_left = 47.0
+offset_top = 63.5
+offset_right = 139.0
+offset_bottom = 86.5
+scale = Vector2(2, 2)
+text = "Go Here --->"
+
+[node name="Wall" type="Area2D" parent="." unique_id=1494559964]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=2121370586]
+position = Vector2(411.375, 285)
+shape = SubResource("RectangleShape2D_h3rs1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Wall" unique_id=876703991]
+position = Vector2(405, 286)
+scale = Vector2(11.485715, 1)
+texture = ExtResource("6_ghpiu")
+
+[connection signal="body_entered" from="FallZone" to="." method="_on_fall_zone_body_entered"]
+[connection signal="body_entered" from="DestinationZone" to="." method="_on_destination_zone_body_entered"]
+[connection signal="body_entered" from="Wall" to="." method="_on_wall_body_entered"]

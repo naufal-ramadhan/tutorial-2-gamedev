@@ -1,2 +1,5 @@
 res://default_env.tres
-res://scenes/MainLevel.tscn
+res://scenes/second_level.tscn
+res://scenes/green_ship.gd
+res://scenes/animatable_body_2d.gd
+res://scenes/second_level.gd
